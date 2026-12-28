@@ -1,8 +1,8 @@
 # CQ Wiki 增量更新
 
-把 `CQ-Wiki-sync` 和已解压的 `CQ-Wiki-current` 放在同一目录中。工具默认按这两个目录的相对位置查找快照。无需把文件放到 MaaCQSquire 项目里。
+通过 [cqwikiback](../README.md) 获取快照后，工具会自动查找同级的 `CQ-Wiki-current`。日常更新由 GitHub Actions 执行，独立克隆的本地仓库可用 `git pull --ff-only` 获取已核验的快照。
 
-## 首次使用
+## 旧版压缩包
 
 - 已下载 2026 年 12 月 24 日 09:44:28 的整站包，或正在使用本机已经更新的目录时，直接打开 [每日变更](../CQ-Wiki-current/changes.html)，无需再打补丁。
 - 已有同日 00:43:10 的整站快照时，把 `CQ-Wiki-sync.zip` 解压到它的上一级，让 `CQ-Wiki-sync`、`CQ-Wiki-delta.zip` 和 `CQ-Wiki-current` 三者并排。在工具目录内双击 [apply.cmd](apply.cmd) 即可应用随附增量。如果已有对应整站 ZIP 和校验文件，会同时刷新整站 ZIP。随附补丁覆盖 9 个既有页面、1 个新文件说明页和 1 张新原图。
@@ -20,6 +20,8 @@ Windows 下双击 [update.cmd](update.cmd)。命令会读取 [CQ BWIKI 的公开
 | --- | --- |
 | 只看上次进度以来的页面、日期和次数 | `uv run sync.py --check` |
 | 立即更新本地资料库 | `uv run sync.py` |
+| 仅在有新记录时改写本地资料库 | `uv run sync.py --skip-unchanged` |
+| 刷新仓库根目录下的五张 TSV 索引 | `uv run export_wiki.py` |
 | 更新并另存一份可转交的增量包 | `uv run sync.py --delta ../CQ-Wiki-delta.zip` |
 | 对另一份匹配的整站快照应用增量包 | `uv run sync.py --apply ../CQ-Wiki-delta.zip` |
 | 更新并重新打包整站 ZIP | `uv run sync.py --zip` |

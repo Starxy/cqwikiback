@@ -464,6 +464,8 @@ def build_catalog(dest, src, files, meta, linked):
     log("structured template data", dict(totals))
     indexes(db)
     db.commit()
+    # Reclaim the free pages left by FTS5 before publishing the database to Git.
+    db.execute("VACUUM")
     require(db.execute("pragma integrity_check").fetchone() == ("ok",), "SQLite integrity check")
     require(db.execute("pragma foreign_key_check").fetchall() == [], "SQLite foreign keys")
     db.close()

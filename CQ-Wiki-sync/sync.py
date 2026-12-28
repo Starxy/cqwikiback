@@ -44,6 +44,9 @@ def parse(argv=None):
     )
     m = p.add_mutually_exclusive_group()
     m.add_argument("--check", action="store_true", help="仅在线检查近期更改，不写入数据目录")
+    m.add_argument(
+        "--skip-unchanged", action="store_true", help="无新记录时保留现有快照，跨日也不改写"
+    )
     m.add_argument("--verify", action="store_true", help="离线校验文件、XML、数据库和检索数据")
     m.add_argument("--apply", type=Path, metavar="PATCH.zip", help="离线应用匹配的增量包")
     m.add_argument(
@@ -113,7 +116,11 @@ def attempt(root, args, client=None):
                 report["statistics"][k] != site["site_statistics"][k] for k in ["pages", "images"]
             ):
                 raise HistoryGap("统计有变化但未找到对应记录。")
-            if args.check or pretty(report["through_utc"])[:10] == pretty(st["through_utc"])[:10]:
+            if (
+                args.check
+                or args.skip_unchanged
+                or pretty(report["through_utc"])[:10] == pretty(st["through_utc"])[:10]
+            ):
                 log("未发现变更，保留现有数据和上次写入进度。")
                 return False
             log("未出现新变更，补记跨日的查询覆盖范围。")

@@ -14,6 +14,7 @@ import catalog
 import changes
 import remote
 import storage
+import sync
 from common import digest, pack
 
 T = "2026-12-23T16:00:00Z"
@@ -82,6 +83,22 @@ class MarkerTests(unittest.TestCase):
 
     def test_same_second_replay(self):
         self.assertEqual(remote.scan(Client(batch([event(9), event(10)])), self.state)[1], [])
+
+    def test_scheduled_run_preserves_snapshot_across_idle_days(self):
+        response = batch([event(10)])
+        response["curtimestamp"] = "2026-12-26T10:00:00Z"
+        site = {"site_statistics": {"pages": 2, "images": 1}}
+        args = sync.parse(["--skip-unchanged"])
+        with (
+            patch.object(sync, "current_state", return_value=self.state),
+            patch.object(sync, "verify_base"),
+            patch.object(sync, "read", return_value=site),
+        ):
+            self.assertFalse(sync.attempt(Path(), args, Client(response)))
+            # An unexplained change in site totals still requires reconciliation.
+            response["query"]["statistics"]["images"] += 1
+            with self.assertRaises(remote.HistoryGap):
+                sync.attempt(Path(), args, Client(response))
 
     def test_missing_anchor(self):
         with self.assertRaises(remote.HistoryGap):

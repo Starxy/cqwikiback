@@ -1,0 +1,56 @@
+name: Sync CQ Wiki
+
+on:
+  schedule:
+    - cron: "0 10 * * *" # 北京时间每天 18:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cq-wiki-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: false
+
+      - name: Sync public pages and original files
+        run: |
+          status=0
+          uv run --script CQ-Wiki-sync/sync.py --skip-unchanged || status=$?
+          if [ "$status" -eq 3 ]; then
+            uv run --script CQ-Wiki-sync/sync.py --reconcile
+          elif [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
+
+      - name: Verify the snapshot and rebuild lookup tables
+        run: |
+          uv run --offline --script CQ-Wiki-sync/sync.py --verify
+          uv run CQ-Wiki-sync/export_wiki.py
+          uv run CQ-Wiki-sync/export_wiki.py --check
+
+      - name: Publish verified changes
+        run: |
+          git add -A -- CQ-Wiki-current data
+          if git diff --cached --quiet; then
+            echo 'No new changes.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(wiki): sync $(TZ=Asia/Shanghai date +%F)"
+          git push origin HEAD:main

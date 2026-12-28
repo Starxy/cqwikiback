@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# SHA256SUMS.txt covers the exact bytes of every file in the snapshot.
+CQ-Wiki-current/** -text
+CQ-Wiki-current/media/** binary
+CQ-Wiki-current/linked/** binary
+*.sqlite3 binary
+*.gz binary

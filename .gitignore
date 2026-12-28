@@ -1,0 +1,10 @@
+/.CQ-Wiki-current.sync-lock
+/.CQ-Wiki-current.rollback-*/
+/.cq-sync-*/
+/.cq-pack-*/
+/*.zip
+/*.zip.sha256
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/

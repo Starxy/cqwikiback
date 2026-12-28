@@ -3,6 +3,8 @@ name: Sync CQ Wiki
 on:
   schedule:
     - cron: "0 10 * * *" # 北京时间每天 18:00
+    - cron: "37 10 * * *" # 北京时间 18:37 补偿检查
+    - cron: "17 12 * * *" # 北京时间 20:17 补偿检查
   workflow_dispatch:
 
 permissions:

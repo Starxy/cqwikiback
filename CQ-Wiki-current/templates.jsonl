@@ -28332,10 +28332,10 @@
 {"pageid":25657,"title":"终章尽头","call_no":5,"name":"图标","parameters":[{"name":"1","value":"安东尼","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":6,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：战斗开始后获得3层“树精护佑”，每层为boss提供+30%暴抗。每使用一次女神，树精护佑减少一层。","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":7,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：能量弹命中后，令我方角色受伤量+20%，持续6秒。","named":false}]}
-{"pageid":25657,"title":"终章尽头","call_no":8,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：boss每受到545.6百万点伤害，就使用一次该技能。每次召唤两个机器人。","named":false}]}
+{"pageid":25657,"title":"终章尽头","call_no":8,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：boss总计受到1091.2百万伤害后，使用一次该技能。同时召唤两个机器人。","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":9,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：机器人命中跟随boss增加至10000。","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":10,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：boss每受到818.4百万点伤害，就使用一次该技能。","named":false}]}
-{"pageid":25657,"title":"终章尽头","call_no":11,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：boss每受到1364百万点伤害，就使用一次该技能。每次召唤两堵刺墙。","named":false}]}
+{"pageid":25657,"title":"终章尽头","call_no":11,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：boss总计受到1364百万点伤害后，使用一次该技能。同时召唤两堵刺墙。","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":12,"name":"图标","parameters":[{"name":"1","value":"神圣法槌","named":false},{"name":"2","value":"2","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":13,"name":"字体样式","parameters":[{"name":"颜色","value":"#940ac2","named":true},{"name":"粗体","value":"是","named":true},{"name":"1","value":"13层：偶数次使用的法槌多了几个hit。","named":false}]}
 {"pageid":25657,"title":"终章尽头","call_no":14,"name":"试炼惩罚因子","parameters":[{"name":"1","value":"金刚","named":false},{"name":"2","value":"虚弱","named":false}]}
